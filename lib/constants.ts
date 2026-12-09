@@ -53,7 +53,7 @@ type PublicTestimonial = {
 export const TESTIMONIALS: PublicTestimonial[] = [];
 
 // Temas de búsqueda de referencia. No se publican como meta keywords:
- // Google no utiliza esa metaetiqueta para determinar el posicionamiento.
+// Google no utiliza esa metaetiqueta para determinar el posicionamiento.
 export const SEO_KEYWORDS = [
   'psicóloga en Libertador San Martín',
   'psicóloga en Entre Ríos',
@@ -64,7 +64,6 @@ export const SEO_KEYWORDS = [
   'psicodiagnóstico',
 ];
 
-// Redes sociales
 // Redes sociales
 export const SOCIAL_MEDIA = {
   instagram: 'https://www.instagram.com/psi.querencio/',
@@ -166,6 +165,3 @@ export const SITE_URL = parsedSiteUrl.origin;
 export const SITE_NAME =
   process.env.NEXT_PUBLIC_SITE_NAME?.trim() ||
   'Lic. Ana Luz Querencio | Psicóloga en Libertador San Martín, Entre Ríos';
-// URLs iniciales (actualizar según el dominio)
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
-export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || 'Psicóloga Ana Luz Querencio - Entre Ríos';
