@@ -1,5 +1,3 @@
-import 'server-only';
-
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 const vercelProductionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
 const vercelProductionUrl = vercelProductionHost
