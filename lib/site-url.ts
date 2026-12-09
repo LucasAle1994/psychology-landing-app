@@ -6,9 +6,9 @@ const vercelProductionUrl = vercelProductionHost
     : `https://${vercelProductionHost}`
   : undefined;
 
-// El dominio de fallback coincide con el que estaba declarado en el sitemap original.
+// El fallback utiliza el dominio principal del proyecto de Vercel.
 // En Vercel se prefiere siempre la URL de producción detectada por la plataforma.
-const fallbackSiteUrl = vercelProductionUrl || 'https://psico-landing.vercel.app';
+const fallbackSiteUrl = vercelProductionUrl || 'https://analuzquerenciopsicologa.vercel.app';
 
 let resolvedSiteUrl = fallbackSiteUrl;
 if (configuredSiteUrl) {
