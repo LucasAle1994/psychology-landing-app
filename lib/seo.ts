@@ -2,10 +2,9 @@ import type { Metadata } from 'next';
 import {
   PSYCHOLOGIST,
   SERVICES,
-  SITE_NAME,
-  SITE_URL,
   SOCIAL_MEDIA,
 } from './constants';
+import { SITE_NAME, SITE_URL } from './site-url';
 
 const META_DESCRIPTION =
   'Atención psicológica presencial en Libertador San Martín, Entre Ríos, y modalidad online. Conocé los servicios de la Lic. Ana Luz Querencio.';
