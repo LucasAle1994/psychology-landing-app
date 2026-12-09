@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { label: 'Servicios', id: 'servicios' },
   { label: 'Coberturas', id: 'coberturas' },
   { label: 'Motivos de consulta', id: 'motivos' },
+  { label: 'Testimonios', id: 'testimonios' },
 ];
 
 function CalendarIcon() {
