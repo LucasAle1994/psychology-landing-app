@@ -1,18 +1,11 @@
-
-import type { Metadata } from 'next';
+import type { Viewport } from 'next';
 import { Nunito, Playfair_Display } from 'next/font/google';
 import './globals.css';
-
-import {
-  PSYCHOLOGIST,
-  SITE_URL,
-  SITE_NAME,
-  SEO_KEYWORDS,
-} from '@/lib/constants';
 
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingWhatsapp from '@/components/FloatingWhatsapp';
+import { generateMetadata, generateStructuredData } from '@/lib/seo';
 
 const nunito = Nunito({
   subsets: ['latin'],
@@ -29,22 +22,11 @@ const playfair = Playfair_Display({
   variable: '--font-playfair',
 });
 
-export const metadata: Metadata = {
-  title: `${PSYCHOLOGIST.name} - Psicóloga Clínica en Entre Ríos`,
-  description:
-    'Psicóloga clínica especializada en terapia cognitivo conductual. Servicios de terapia individual, de pareja y familiar en Entre Ríos, Argentina.',
-  keywords: SEO_KEYWORDS,
-  authors: [{ name: PSYCHOLOGIST.name }],
-  creator: PSYCHOLOGIST.name,
-  openGraph: {
-    type: 'website',
-    url: SITE_URL,
-    title: `${PSYCHOLOGIST.name} - Psicóloga en Entre Ríos`,
-    description:
-      'Psicóloga clínica especializada en terapia cognitivo conductual',
-    siteName: SITE_NAME,
-    locale: 'es_AR',
-  },
+export const metadata = generateMetadata();
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -52,22 +34,22 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const structuredData = generateStructuredData();
+
   return (
     <html
-      lang="es"
+      lang="es-AR"
       className={`${nunito.variable} ${playfair.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <meta charSet="utf-8" />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1"
-        />
-        <link rel="icon" href="/favicon.ico" />
-      </head>
-
       <body className="bg-white text-text font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+          }}
+        />
+
         <Header />
 
         <main role="main">{children}</main>

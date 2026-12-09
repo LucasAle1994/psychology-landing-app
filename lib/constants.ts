@@ -41,52 +41,30 @@ export const SERVICES = [
   },
 ];
 
-// Testimonios ficticios
-export const TESTIMONIALS = [
-  {
-    id: 1,
-    author: 'Carla M.',
-    location: 'Paraná, Entre Ríos',
-    text: 'Queremos agradecer a todo el equipo interdisciplinario de Psicomunidad y especialmente a Ana Luz por el acompañamiento tan amoroso y profesional que le brindan a nuestra hija. Siempre vuelve contenta, entusiasmada, contándonos todo lo que hizo y lo que pintó en cada encuentro. Verla así nos llena el corazón y nos da muchísima tranquilidad. Como padres, también nos sentimos escuchados y acompañados por parte de Ana Luz, y eso es fundamental para nosotros. Saber que hay contención, sensibilidad y compromiso en cada paso de su proceso nos da una enorme paz, más aún al ver los resultados y como ella disfruta cada espacio. Gracias por cuidar, respetar y potenciar a nuestra hija con tanto amor y dedicación.',
-  },
-  {
-    id: 2,
-    author: 'Javier P.',
-    location: 'Concordia, Entre Ríos',
-    text: 'Gracias Ana. Sin dudas, una de las mejores cosas del 2025 fue encontrar este espacio',
-  },
-  {
-    id: 3,
-    author: 'Mariana L.',
-    location: 'Gualeguaychú, Entre Ríos',
-    text: 'Graciaaas Anaaa por todoooo! Sos lo mas! El próximo años vamos a seguir construyendo 🫶🏼',
-  },
-  {
-    id: 4,
-    author: 'Diego R.',
-    location: 'Villaguay, Entre Ríos',
-    text: 'Profesional altamente calificada. Me ayudó a entender patrones de comportamiento que me limitaban. Los resultados fueron evidentes en poco tiempo.',
-  },
-  {
-    id: 5,
-    author: 'Sofía G.',
-    location: 'Colón, Entre Ríos',
-    text: 'Estoy muy agradecida. A través de las sesiones terapéuticas logré trabajar mi autoestima y hoy me siento mucho mejor conmigo misma.',
-  },
-];
+// Los testimonios permanecen deshabilitados hasta contar con opiniones auténticas
+// y autorización expresa para publicarlas. El componente visual se oculta si no hay datos.
+type PublicTestimonial = {
+  id: number;
+  author: string;
+  location: string;
+  text: string;
+};
 
-// Keywords para SEO
+export const TESTIMONIALS: PublicTestimonial[] = [];
+
+// Temas de búsqueda de referencia. No se publican como meta keywords:
+ // Google no utiliza esa metaetiqueta para determinar el posicionamiento.
 export const SEO_KEYWORDS = [
+  'psicóloga en Libertador San Martín',
   'psicóloga en Entre Ríos',
-  'terapia psicológica Entre Ríos',
+  'terapia psicológica presencial',
   'psicóloga online Argentina',
-  'terapia cognitivo conductual Entre Ríos',
-  'terapia de pareja Between Ríos',
-  'psicólogo clínico Argentina',
-  'consulta psicológica online',
-  'bienestar emocional',
+  'terapia cognitivo conductual',
+  'terapia de pareja',
+  'psicodiagnóstico',
 ];
 
+// Redes sociales
 // Redes sociales
 export const SOCIAL_MEDIA = {
   instagram: 'https://www.instagram.com/psi.querencio/',
@@ -163,6 +141,31 @@ export const HEALTH_INSURANCE = [
 ];
 
 
+// URL canónica del sitio. Se prioriza la variable definida en Vercel;
+// luego el dominio de producción que Vercel expone automáticamente.
+// El fallback coincide con el host que estaba declarado en el sitemap original.
+const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+const vercelProductionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+const vercelProductionUrl = vercelProductionHost
+  ? vercelProductionHost.startsWith('http')
+    ? vercelProductionHost
+    : `https://${vercelProductionHost}`
+  : undefined;
+
+const fallbackSiteUrl = vercelProductionUrl || 'https://psico-landing.vercel.app';
+const useFallback =
+  !configuredSiteUrl ||
+  (process.env.NODE_ENV === 'production' && configuredSiteUrl.includes('localhost'));
+
+const parsedSiteUrl = new URL(useFallback ? fallbackSiteUrl : configuredSiteUrl);
+if (process.env.NODE_ENV === 'production' && parsedSiteUrl.protocol !== 'https:') {
+  throw new Error('NEXT_PUBLIC_SITE_URL debe utilizar HTTPS en producción.');
+}
+
+export const SITE_URL = parsedSiteUrl.origin;
+export const SITE_NAME =
+  process.env.NEXT_PUBLIC_SITE_NAME?.trim() ||
+  'Lic. Ana Luz Querencio | Psicóloga en Libertador San Martín, Entre Ríos';
 // URLs iniciales (actualizar según el dominio)
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || 'Psicóloga Ana Luz Querencio - Entre Ríos';

@@ -1,139 +1,92 @@
-import { Metadata } from 'next';
-import { PSYCHOLOGIST, SITE_URL, SITE_NAME, SEO_KEYWORDS } from './constants';
+import type { Metadata } from 'next';
+import {
+  PSYCHOLOGIST,
+  SERVICES,
+  SITE_NAME,
+  SITE_URL,
+  SOCIAL_MEDIA,
+} from './constants';
 
-export const generateMetadata = (): Metadata => {
-  return {
-    title: `${PSYCHOLOGIST.name} - ${PSYCHOLOGIST.title} en Entre Ríos | Terapia Psicológica`,
-    description:
-      'Psicóloga clínica especializada en terapia cognitivo conductual. Ofrezco servicios de terapia individual, de pareja y familiar en Entre Ríos, Argentina. ¡Solicita tu turno hoy!',
-    keywords: SEO_KEYWORDS,
-    authors: [{ name: PSYCHOLOGIST.name }],
-    creator: PSYCHOLOGIST.name,
-    publisher: PSYCHOLOGIST.name,
-    robots: {
+const META_DESCRIPTION =
+  'Atención psicológica presencial en Libertador San Martín, Entre Ríos, y modalidad online. Conocé los servicios de la Lic. Ana Luz Querencio.';
+
+const SOCIAL_IMAGE = '/assets/ana-ig-2.png';
+
+export const generateMetadata = (): Metadata => ({
+  metadataBase: new URL(SITE_URL),
+  title: 'Lic. Ana Luz Querencio | Psicóloga en Libertador San Martín',
+  description: META_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: PSYCHOLOGIST.name }],
+  creator: PSYCHOLOGIST.name,
+  publisher: PSYCHOLOGIST.name,
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
       index: true,
       follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-snippet': -1,
-        'max-image-preview': 'large',
-        'max-video-preview': -1,
-      },
+      'max-snippet': -1,
+      'max-image-preview': 'large',
+      'max-video-preview': -1,
     },
-    alternates: {
-      canonical: SITE_URL,
-    },
-    openGraph: {
-      type: 'website',
-      url: SITE_URL,
-      title: `${PSYCHOLOGIST.name} - ${PSYCHOLOGIST.title}`,
-      description:
-        'Psicóloga clínica especializada en terapia cognitivo conductual en Entre Ríos, Argentina.',
-      siteName: SITE_NAME,
-      locale: 'es_AR',
-      images: [
-        {
-          url: `${SITE_URL}/og-image.jpg`,
-          width: 1200,
-          height: 630,
-          alt: PSYCHOLOGIST.name,
-          type: 'image/jpeg',
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${PSYCHOLOGIST.name} - ${PSYCHOLOGIST.title}`,
-      description:
-        'Psicóloga clínica especializada en terapia cognitivo conductual en Entre Ríos, Argentina.',
-      creator: '@psicologagarcia',
-      images: [`${SITE_URL}/og-image.jpg`],
-    },
-    icons: {
-      icon: '/favicon.ico',
-      apple: '/apple-touch-icon.png',
-    },
-  };
-};
-
-// Schema.org JSON-LD para psicóloga local
-export const generateLocalBusinessSchema = () => {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    '@id': SITE_URL,
-    name: PSYCHOLOGIST.name,
-    image: `${SITE_URL}/og-image.jpg`,
-    description: `${PSYCHOLOGIST.bio1} ${PSYCHOLOGIST.bio2}`,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Entre Ríos',
-      addressCountry: 'AR',
-      addressRegion: 'Entre Ríos',
-    },
-    sameAs: [
-      'https://www.facebook.com',
-      'https://www.instagram.com',
-      'https://wa.me',
-    ],
-    url: SITE_URL,
-    telephone: `+${PSYCHOLOGIST.phone}`,
-    priceRange: '$$',
-    knows: [
-      'Terapia Cognitivo Conductual',
-      'Terapia Individual',
-      'Terapia de Pareja',
-      'Terapia Familiar',
-    ],
-    serviceArea: {
-      '@type': 'City',
-      name: 'Entre Ríos',
-    },
-  };
-};
-
-// Schema.org para Professional
-export const generateProfessionalSchema = () => {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'MedicalBusiness',
-    '@id': SITE_URL,
-    name: PSYCHOLOGIST.name,
-    description: `${PSYCHOLOGIST.bio1} ${PSYCHOLOGIST.bio2}`,
-    image: `${SITE_URL}/og-image.jpg`,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Entre Ríos',
-      addressCountry: 'AR',
-      addressRegion: 'Entre Ríos',
-    },
-    url: SITE_URL,
-    telephone: `+${PSYCHOLOGIST.phone}`,
-  };
-};
-
-// Schema.org para FAQPage (si aplica)
-export const generateFAQSchema = () => {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
+  },
+  openGraph: {
+    type: 'website',
+    url: '/',
+    title: 'Lic. Ana Luz Querencio | Psicóloga en Libertador San Martín',
+    description: META_DESCRIPTION,
+    siteName: SITE_NAME,
+    locale: 'es_AR',
+    images: [
       {
-        '@type': 'Question',
-        name: '¿Cómo agendar una consulta?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Puedes contactarme a través de WhatsApp directamente desde esta web o rellenando el formulario de contacto.',
-        },
+        url: SOCIAL_IMAGE,
+        alt: 'Lic. Ana Luz Querencio, psicóloga',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Lic. Ana Luz Querencio | Psicóloga en Libertador San Martín',
+    description: META_DESCRIPTION,
+    images: [SOCIAL_IMAGE],
+  },
+});
+
+export const generateStructuredData = () => {
+  const personId = `${SITE_URL}/#professional`;
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: SITE_NAME,
+        inLanguage: 'es-AR',
+        publisher: { '@id': personId },
       },
       {
-        '@type': 'Question',
-        name: '¿Realizo sesiones online?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Sí, ofrezco sesiones tanto presenciales como en línea según tus necesidades.',
-        },
+        '@type': 'Person',
+        '@id': personId,
+        name: PSYCHOLOGIST.name,
+        jobTitle: 'Licenciada en Psicología',
+        description: `${PSYCHOLOGIST.bio1} ${PSYCHOLOGIST.bio2}`,
+        url: SITE_URL,
+        image: `${SITE_URL}${SOCIAL_IMAGE}`,
+        sameAs: [
+          SOCIAL_MEDIA.instagram,
+          SOCIAL_MEDIA.facebook,
+          SOCIAL_MEDIA.tiktok,
+        ],
+        knowsAbout: [
+          'Terapia cognitivo conductual',
+          ...SERVICES.map((service) => service.title),
+        ],
       },
     ],
   };

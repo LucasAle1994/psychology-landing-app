@@ -25,7 +25,7 @@ Landing page profesional para psicóloga clínica en Entre Ríos, Argentina. Con
 - **Hero** - CTA para solicitar turno
 - **Sobre mí** - Presentación profesional
 - **Servicios** - Terapia individual, pareja, psicodiagnóstico
-- **Testimonios** - Casos reales de pacientes
+- **Testimonios** - Sección deshabilitada hasta disponer de opiniones auténticas y autorizadas
 - **Contacto** - Formulario WhatsApp, teléfono, email
 - **Footer** - Links de redes sociales
 
@@ -72,21 +72,18 @@ Landing page profesional para psicóloga clínica en Entre Ríos, Argentina. Con
 ## 🔍 SEO
 
 ### Implementado
-- ✅ Metadata completa (title, description, keywords)
-- ✅ Open Graph para redes sociales
-- ✅ Twitter Card
-- ✅ Schema.org JSON-LD (LocalBusiness, FAQPage)
-- ✅ robots.txt optimizado
-- ✅ sitemap.xml dinámico
-- ✅ Keywords de Local SEO
-- ✅ Canonical URLs
+- Metadata centralizada con URL base, canonical, robots y Open Graph.
+- Datos estructurados JSON-LD para la profesional y el sitio web.
+- `sitemap.xml` y `robots.txt` generados mediante Metadata Routes de Next.js.
+- Identidad y enlaces sociales consistentes con los perfiles configurados.
+- Testimonios ficticios deshabilitados hasta contar con contenido auténtico y autorizado.
 
-### Palabras Clave Incluidas
+### Palabras clave de referencia
+- Psicóloga en Libertador San Martín
 - Psicóloga en Entre Ríos
-- Terapia psicológica Entre Ríos
-- Psicóloga online Argentina
-- Terapia cognitivo conductual Entre Ríos
-- Y más...
+- Terapia psicológica presencial y online
+- Terapia de pareja
+- Psicodiagnóstico
 
 ## ⚡ Performance
 
