@@ -87,6 +87,14 @@ export const generateStructuredData = () => {
           ...SERVICES.map((service) => service.title),
         ],
       },
+      ...SERVICES.map((service) => ({
+        '@type': 'Service',
+        '@id': `${SITE_URL}/#service-${service.id}`,
+        name: service.title,
+        description: service.description,
+        provider: { '@id': personId },
+        areaServed: PSYCHOLOGIST.location,
+      })),
     ],
   };
 };
