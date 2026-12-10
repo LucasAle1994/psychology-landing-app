@@ -54,6 +54,7 @@ export default function Services() {
                   alt={service.title}
                   width={400}
                   height={300}
+                  sizes="(min-width: 768px) 33vw, 100vw"
                   className="
                     w-full h-full
                     object-contain
