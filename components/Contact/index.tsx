@@ -6,7 +6,7 @@ export default function Contact() {
       <div className="mx-auto w-11/12 max-w-6xl">
         {/* Encabezado */}
         <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-14">
-          <span className="mb-3 block font-display text-base italic text-[#829c64] sm:text-lg">
+          <span className="mb-3 block font-display text-base italic text-[#597344] sm:text-lg">
             Un primer paso puede cambiar mucho
           </span>
 
@@ -29,7 +29,7 @@ export default function Contact() {
         </div>
 
         {/* Cierre */}
-        <p className="mt-7 text-center font-display text-base italic text-[#829c64] sm:text-lg">
+        <p className="mt-7 text-center font-display text-base italic text-[#597344] sm:text-lg">
           Cada proceso comienza con un primer paso.
         </p>
       </div>
