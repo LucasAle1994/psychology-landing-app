@@ -10,6 +10,7 @@ const META_DESCRIPTION =
   'Atención psicológica presencial en Libertador San Martín, Entre Ríos, y modalidad online. Conocé los servicios de la Lic. Ana Luz Querencio.';
 
 const SOCIAL_IMAGE = '/assets/ana-ig-2.png';
+const GOOGLE_SITE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 
 export const generateMetadata = (): Metadata => ({
   metadataBase: new URL(SITE_URL),
@@ -48,6 +49,9 @@ export const generateMetadata = (): Metadata => ({
       },
     ],
   },
+  verification: GOOGLE_SITE_VERIFICATION
+    ? { google: GOOGLE_SITE_VERIFICATION }
+    : undefined,
   twitter: {
     card: 'summary_large_image',
     title: 'Lic. Ana Luz Querencio | Psicóloga en Libertador San Martín',
@@ -92,11 +96,13 @@ export const generateStructuredData = () => {
         url: SITE_URL,
         image: `${SITE_URL}${SOCIAL_IMAGE}`,
         email: PSYCHOLOGIST.email,
+        telephone: `+${PSYCHOLOGIST.phone}`,
         mainEntityOfPage: { '@id': webpageId },
         sameAs: [
           SOCIAL_MEDIA.instagram,
           SOCIAL_MEDIA.facebook,
           SOCIAL_MEDIA.tiktok,
+          'https://www.mundopsicologos.com.ar/procard/ana-luz-querencio',
         ],
         knowsAbout: [
           'Terapia cognitivo conductual',
