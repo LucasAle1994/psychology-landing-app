@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   audit:
@@ -18,6 +18,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -47,6 +49,18 @@ jobs:
         with:
           name: hero-webp-candidate
           path: /tmp/ana-ig-2.webp
+
+      - name: Commit optimized Hero asset
+        if: github.event_name == 'pull_request'
+        run: |
+          cp /tmp/ana-ig-2.webp public/assets/ana-ig-2.webp
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/ana-ig-2.webp
+          if ! git diff --cached --quiet; then
+            git commit -m "Add pre-optimized Hero WebP asset"
+            git push origin HEAD:${{ github.event.pull_request.head.ref }}
+          fi
 
       - name: Audit dependency vulnerabilities
         run: |
