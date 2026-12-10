@@ -11,7 +11,14 @@
   "orientation": "portrait-primary",
   "scope": "/",
   "categories": [
-    "health",
     "medical"
+  ],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }
