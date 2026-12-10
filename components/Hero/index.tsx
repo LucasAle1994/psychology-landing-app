@@ -10,10 +10,11 @@ export default function Hero() {
       {/* Fondo optimizado del Hero */}
       <div className="absolute top-0 left-0 h-[270px] w-full bg-[#829c64] xl:h-[700px]">
         <Image
-          src="/assets/ana-ig-2.png"
+          src="/assets/ana-ig-2.webp"
           alt=""
           fill
           priority
+          unoptimized
           sizes="100vw"
           className="object-cover object-top"
         />
