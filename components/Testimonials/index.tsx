@@ -86,7 +86,7 @@ export default function Testimonials() {
           </span>
 
           <h2 className="mb-5 font-display text-3xl font-semibold text-[#183b2b] sm:text-4xl xl:text-5xl">
-            Un camino que no se recorre en soledad
+            Opiniones de pacientes
           </h2>
 
           <div className="mx-auto h-1.5 w-20 rounded-full bg-[#af4c0f]/70" />
