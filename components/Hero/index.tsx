@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { PSYCHOLOGIST } from '@/lib/constants';
 
 export default function Hero() {
@@ -7,18 +6,27 @@ export default function Hero() {
       id="inicio"
       className="relative z-0 isolate overflow-hidden bg-[#fffdfa] min-h-[680px] sm:min-h-[700px] md:min-h-[650px] xl:min-h-[570px]"
     >
-      {/* Fondo optimizado del Hero */}
-      <div className="absolute top-0 left-0 h-[270px] w-full bg-[#829c64] xl:h-[700px]">
-        <Image
-          src="/assets/ana-ig-2.webp"
-          alt=""
-          fill
-          priority
-          unoptimized
-          sizes="100vw"
-          className="object-cover object-top"
-        />
-      </div>
+      {/* FONDO VERDE ORIGINAL - DESKTOP */}
+      <div
+        className="absolute top-0 left-0 hidden md:block w-full h-[270px] xl:h-[700px] bg-[#829c64]"
+        style={{
+          backgroundImage: "url('/assets/ana-ig-2.webp')",
+          backgroundSize: '100% auto',
+          backgroundPosition: 'top center',
+          backgroundRepeat: 'repeat-y',
+        }}
+      />
+
+      {/* FONDO VERDE - MOBILE */}
+      <div
+        className="absolute top-0 left-0 md:hidden w-full h-[270px] bg-[#829c64]"
+        style={{
+          backgroundImage: "url('/assets/ana-ig-2.webp')",
+          backgroundSize: 'auto 100%',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+        }}
+      />
       {/* Oscurecimiento */}
       <div className="absolute top-0 left-0 w-full h-[270px] xl:h-[700px] bg-[#183b2b]/35" />
 
