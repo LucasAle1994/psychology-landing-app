@@ -1,14 +1,6 @@
-'use client';
-
 import { PSYCHOLOGIST } from '@/lib/constants';
 
 export default function Hero() {
-  const scrollToContact = () => {
-    document.getElementById('contacto')?.scrollIntoView({
-      behavior: 'smooth',
-    });
-  };
-
   return (
     <section
       id="inicio"
@@ -215,8 +207,8 @@ export default function Hero() {
               {PSYCHOLOGIST.title}
             </p>
 
-            <button
-              onClick={scrollToContact}
+            <a
+              href="#contacto"
               className="
                 inline-flex items-center justify-center gap-2
                 rounded-full bg-[#af4c0f]
@@ -242,7 +234,7 @@ export default function Hero() {
                 <path d="M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h.01" />
               </svg>
               Solicitar turno
-            </button>
+            </a>
           </div>
         </div>
       </div>
