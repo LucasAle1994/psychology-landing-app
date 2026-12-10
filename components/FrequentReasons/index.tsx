@@ -21,7 +21,7 @@ export default function FrequentReasons() {
           </span>
 
           <h2 className="mb-5 font-display text-3xl font-semibold text-[#183b2b] sm:text-4xl xl:text-5xl">
-            ¿Qué te gustaría trabajar?
+            Motivos de consulta frecuentes
           </h2>
 
           <div className="mx-auto mb-5 h-1.5 w-20 rounded-full bg-[#af4c0f]/70" />
