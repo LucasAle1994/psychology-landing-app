@@ -1,19 +1,12 @@
-
-'use client';
-
-import { useState } from 'react';
 import { FREQUENT_REASONS } from '@/lib/constants';
 
 export default function FrequentReasons() {
-  const [activeReason, setActiveReason] = useState<number | null>(null);
-
   return (
     <section
       id="motivos"
       className="relative overflow-hidden bg-[#fffdfa] py-20 sm:py-24"
     >
       <div className="relative z-10 mx-auto w-11/12 max-w-6xl">
-
         {/* Encabezado */}
         <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
           <span className="mb-3 block font-display text-base italic text-[#597344] sm:text-lg">
@@ -38,30 +31,22 @@ export default function FrequentReasons() {
         {/* Motivos */}
         <div className="grid grid-cols-1 gap-x-12 md:grid-cols-2 lg:gap-x-20">
           {FREQUENT_REASONS.map((reason, index) => {
-            const isActive = activeReason === reason.id;
             const isOrange = index % 4 === 1 || index % 4 === 3;
 
             return (
-              <article
+              <details
                 key={reason.id}
-                className={`border-b border-[#e9e5df] ${
+                name="frequent-reasons"
+                className={`reason-item group border-b border-[#e9e5df] ${
                   index % 2 === 0 ? 'md:pr-5' : 'md:pl-5'
                 }`}
               >
-                <button
-                  type="button"
-                  onClick={() =>
-                    setActiveReason(isActive ? null : reason.id)
-                  }
-                  aria-expanded={isActive}
-                  aria-controls={`reason-description-${reason.id}`}
-                  className="group flex w-full items-center justify-between gap-4 py-6 text-left sm:py-7"
-                >
+                <summary className="reason-summary flex w-full cursor-pointer list-none items-center justify-between gap-4 py-6 text-left sm:py-7 [&::-webkit-details-marker]:hidden">
                   <span className="flex items-center gap-4 sm:gap-5">
                     <span
-                      className={`h-2 w-2 shrink-0 rounded-full transition-all duration-300 ${
+                      className={`reason-dot h-2 w-2 shrink-0 rounded-full transition-all duration-300 ${
                         isOrange ? 'bg-[#af4c0f]' : 'bg-[#829c64]'
-                      } ${isActive ? 'scale-150' : ''}`}
+                      }`}
                     />
 
                     <span
@@ -75,49 +60,36 @@ export default function FrequentReasons() {
                     </span>
                   </span>
 
-                  <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
-                      isActive
-                        ? 'rotate-180 bg-[#183b2b] text-white'
-                        : 'bg-[#f8eee7] text-[#183b2b] group-hover:bg-[#566f42] group-hover:text-white'
-                    }`}
-                  >
-                    {isActive ? (
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="h-5 w-5"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M5 12h14" />
-                      </svg>
-                    ) : (
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="h-5 w-5"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M12 5v14" />
-                        <path d="M5 12h14" />
-                      </svg>
-                    )}
+                  <span className="reason-toggle flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f8eee7] text-[#183b2b] transition-all duration-300 group-hover:bg-[#566f42] group-hover:text-white">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="reason-plus h-5 w-5"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M12 5v14" />
+                      <path d="M5 12h14" />
+                    </svg>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="reason-minus h-5 w-5"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M5 12h14" />
+                    </svg>
                   </span>
-                </button>
+                </summary>
 
-                <div
-                  id={`reason-description-${reason.id}`}
-                  hidden={!isActive}
-                  className="pb-6 pl-6 sm:pl-7"
-                >
+                <div className="pb-6 pl-6 sm:pl-7">
                   <div
                     className={`border-l-2 pl-4 ${
                       isOrange
@@ -130,7 +102,7 @@ export default function FrequentReasons() {
                     </p>
                   </div>
                 </div>
-              </article>
+              </details>
             );
           })}
         </div>
@@ -141,7 +113,6 @@ export default function FrequentReasons() {
             Dar el primer paso también es una forma de cuidarte.
           </p>
         </div>
-
       </div>
     </section>
   );
