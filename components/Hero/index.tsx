@@ -43,6 +43,7 @@ export default function Hero() {
           alt=""
           width={1769}
           height={472}
+          priority
           unoptimized
           className="absolute top-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2"
         />
