@@ -25,6 +25,18 @@ jobs:
           node-version: 20
           cache: npm
 
+      - name: Generate optimized Hero WebP candidate
+        run: |
+          npx --yes sharp-cli -i public/assets/ana-ig-2.png -o /tmp/ana-ig-2.webp webp --quality 80
+          file /tmp/ana-ig-2.webp
+          ls -lh /tmp/ana-ig-2.webp
+
+      - name: Upload Hero WebP candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: hero-webp-candidate
+          path: /tmp/ana-ig-2.webp
+
       - name: Install dependencies
         run: npm ci
 
