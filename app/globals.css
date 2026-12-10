@@ -120,3 +120,50 @@ select:focus {
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+
+
+/* Native disclosure controls: preserve the existing accordion and testimonial UI without client hydration. */
+.reason-summary::-webkit-details-marker {
+  display: none;
+}
+
+.reason-item[open] .reason-dot {
+  transform: scale(1.5);
+}
+
+.reason-item[open] .reason-toggle {
+  transform: rotate(180deg);
+  background-color: #183b2b;
+  color: #ffffff;
+}
+
+.reason-minus {
+  display: none;
+}
+
+.reason-item[open] .reason-plus {
+  display: none;
+}
+
+.reason-item[open] .reason-minus {
+  display: block;
+}
+
+.testimonial-read-less {
+  display: none;
+}
+
+.testimonial-featured[open] .testimonial-featured-text {
+  display: block;
+  overflow: visible;
+  -webkit-box-orient: initial;
+  -webkit-line-clamp: unset;
+}
+
+.testimonial-featured[open] .testimonial-read-more {
+  display: none;
+}
+
+.testimonial-featured[open] .testimonial-read-less {
+  display: inline-flex;
+}
