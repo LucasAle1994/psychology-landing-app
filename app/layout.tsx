@@ -43,14 +43,6 @@ export default function RootLayout({
       className={`${nunito.variable} ${playfair.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <link
-          rel="preload"
-          as="image"
-          href="/assets/ana-ig-2.webp"
-          fetchPriority="high"
-        />
-      </head>
       <body className="bg-white text-text font-sans">
         <script
           type="application/ld+json"
