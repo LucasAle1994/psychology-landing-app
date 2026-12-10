@@ -9,8 +9,8 @@ Landing page profesional para psicóloga clínica en Entre Ríos, Argentina. Con
 - **Diseño Responsive** - Mobile-first, optimizado para todos los dispositivos
 - **SEO Profesional** - Meta tags, schema.org JSON-LD, sitemap
 - **Formularios validados** - Sanitización y validación de datos
-- **Performance optimizado** - Imágenes comprimidas, lazy loading
-- **Accesibilidad** - WCAG 2.1 Level AA
+- **Rendimiento** - Optimización de imágenes con `next/image` y fuentes con `next/font`
+- **Accesibilidad** - HTML semántico, etiquetas y textos alternativos
 
 ## 🛠️ Stack Tecnológico
 
@@ -110,13 +110,12 @@ La etiqueta no se activa mientras la variable esté vacía. La verificación fin
 - ✅ Font optimization con next/font
 - ✅ Code splitting automático
 - ✅ CSS minification
-- ✅ Lazy loading de componentes
 - ✅ Optimización de fuentes
 - ✅ Compresión GZIP
 
 ## ♿ Accesibilidad
 
-- ✅ WCAG 2.1 AA compliant
+- La conformidad WCAG debe confirmarse mediante una auditoría completa; no se declara como certificada.
 - ✅ Semantic HTML
 - ✅ Labels en formularios
 - ✅ Alt text en imágenes
