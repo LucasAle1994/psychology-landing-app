@@ -16,6 +16,7 @@ export const generateMetadata = (): Metadata => ({
   title: 'Lic. Ana Luz Querencio | Psicóloga en Libertador San Martín',
   description: META_DESCRIPTION,
   applicationName: SITE_NAME,
+  manifest: '/manifest.json',
   authors: [{ name: PSYCHOLOGIST.name }],
   creator: PSYCHOLOGIST.name,
   publisher: PSYCHOLOGIST.name,
@@ -57,6 +58,8 @@ export const generateMetadata = (): Metadata => ({
 
 export const generateStructuredData = () => {
   const personId = `${SITE_URL}/#professional`;
+  const websiteId = `${SITE_URL}/#website`;
+  const webpageId = `${SITE_URL}/#webpage`;
 
   return {
     '@context': 'https://schema.org',
@@ -70,6 +73,17 @@ export const generateStructuredData = () => {
         publisher: { '@id': personId },
       },
       {
+        '@type': 'WebPage',
+        '@id': webpageId,
+        url: SITE_URL,
+        name: 'Lic. Ana Luz Querencio | Psicóloga en Libertador San Martín',
+        description: META_DESCRIPTION,
+        isPartOf: { '@id': websiteId },
+        about: { '@id': personId },
+        primaryImageOfPage: `${SITE_URL}${SOCIAL_IMAGE}`,
+        inLanguage: 'es-AR',
+      },
+      {
         '@type': 'Person',
         '@id': personId,
         name: PSYCHOLOGIST.name,
@@ -77,6 +91,8 @@ export const generateStructuredData = () => {
         description: `${PSYCHOLOGIST.bio1} ${PSYCHOLOGIST.bio2}`,
         url: SITE_URL,
         image: `${SITE_URL}${SOCIAL_IMAGE}`,
+        email: PSYCHOLOGIST.email,
+        mainEntityOfPage: { '@id': webpageId },
         sameAs: [
           SOCIAL_MEDIA.instagram,
           SOCIAL_MEDIA.facebook,
@@ -91,9 +107,19 @@ export const generateStructuredData = () => {
         '@type': 'Service',
         '@id': `${SITE_URL}/#service-${service.id}`,
         name: service.title,
+        serviceType: service.title,
         description: service.description,
+        url: SITE_URL,
+        inLanguage: 'es-AR',
         provider: { '@id': personId },
-        areaServed: PSYCHOLOGIST.location,
+        areaServed: {
+          '@type': 'City',
+          name: 'Libertador San Martín',
+          containedInPlace: {
+            '@type': 'AdministrativeArea',
+            name: 'Entre Ríos',
+          },
+        },
       })),
     ],
   };
