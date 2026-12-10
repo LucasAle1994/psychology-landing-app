@@ -1,6 +1,4 @@
 
-'use client';
-
 import Image from 'next/image';
 import { PSYCHOLOGIST } from '@/lib/constants';
 
@@ -83,7 +81,7 @@ export default function About() {
 
             <Image
               src="/assets/3029e64c-b847-4db6-be1d-dbc3e663bb56.png"
-              alt="Lic. Ana Luz Querencio"
+              alt="Retrato profesional de la Lic. Ana Luz Querencio, psicóloga."
               width={460}
               height={600}
               priority
