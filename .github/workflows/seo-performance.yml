@@ -45,7 +45,19 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: https://analuzquerenciopsicologa.vercel.app
           NEXT_PUBLIC_WHATSAPP_PHONE: '5493794980495'
-        run: npm run build
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if npm run build 2>&1 | tee /tmp/next-build.log; then
+              exit 0
+            fi
+            if ! grep -q 'next/font' /tmp/next-build.log || [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            echo "Transient next/font Google Fonts fetch/parser failure; retrying build ($attempt/3)."
+            rm -rf .next
+            sleep 5
+          done
 
       - name: Start production server
         run: |
