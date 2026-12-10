@@ -1,6 +1,4 @@
 
-'use client';
-
 import Image from 'next/image';
 import { SERVICES } from '@/lib/constants';
 
@@ -16,7 +14,7 @@ export default function Services() {
           </span>
 
           <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[#183b2b] mb-4">
-            Servicios
+            Servicios de atención psicológica
           </h2>
 
           <div className="w-20 h-1.5 rounded-full bg-[#df7c22]/50 mb-5" />
