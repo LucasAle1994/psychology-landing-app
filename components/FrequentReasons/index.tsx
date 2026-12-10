@@ -16,7 +16,7 @@ export default function FrequentReasons() {
 
         {/* Encabezado */}
         <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-          <span className="mb-3 block font-display text-base italic text-[#829c64] sm:text-lg">
+          <span className="mb-3 block font-display text-base italic text-[#597344] sm:text-lg">
             Cada proceso comienza de una manera diferente
           </span>
 
@@ -68,7 +68,7 @@ export default function FrequentReasons() {
                       className={`font-display text-xl font-semibold transition-colors duration-300 sm:text-2xl ${
                         isOrange
                           ? 'text-[#af4c0f] group-hover:text-[#923f0c]'
-                          : 'text-[#183b2b] group-hover:text-[#829c64]'
+                          : 'text-[#183b2b] group-hover:text-[#597344]'
                       }`}
                     >
                       {reason.title}
@@ -79,7 +79,7 @@ export default function FrequentReasons() {
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
                       isActive
                         ? 'rotate-180 bg-[#183b2b] text-white'
-                        : 'bg-[#f8eee7] text-[#183b2b] group-hover:bg-[#829c64] group-hover:text-white'
+                        : 'bg-[#f8eee7] text-[#183b2b] group-hover:bg-[#566f42] group-hover:text-white'
                     }`}
                   >
                     {isActive ? (
