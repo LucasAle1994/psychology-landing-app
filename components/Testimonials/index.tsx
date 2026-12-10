@@ -81,7 +81,7 @@ export default function Testimonials() {
 
         {/* Encabezado */}
         <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-14">
-          <span className="mb-3 block font-display text-base italic text-[#829c64] sm:text-lg">
+          <span className="mb-3 block font-display text-base italic text-[#597344] sm:text-lg">
             Voces de quienes confiaron
           </span>
 
@@ -94,7 +94,7 @@ export default function Testimonials() {
 
         {/* Testimonio protagonista */}
         {featuredTestimonial && (
-          <article className="relative mx-auto mb-12 max-w-5xl overflow-hidden rounded-2xl bg-[#829c64] p-6 sm:p-8 lg:p-10">
+          <article className="relative mx-auto mb-12 max-w-5xl overflow-hidden rounded-2xl bg-[#566f42] p-6 sm:p-8 lg:p-10">
             <span
               aria-hidden="true"
               className="absolute -right-2 -top-10 font-display text-[150px] leading-none text-white/10 sm:text-[180px]"
@@ -176,7 +176,7 @@ export default function Testimonials() {
                   <span
                     aria-hidden="true"
                     className={`mb-2 block font-display text-5xl leading-none ${
-                      isOrange ? 'text-[#af4c0f]' : 'text-[#829c64]'
+                      isOrange ? 'text-[#af4c0f]' : 'text-[#597344]'
                     }`}
                   >
                     “
@@ -207,7 +207,7 @@ export default function Testimonials() {
                       — {testimonial.author}
                     </span>
 
-                    <span className="font-sans text-sm text-[#829c64]">
+                    <span className="font-sans text-sm text-[#597344]">
                       {testimonial.location}
                     </span>
                   </div>
