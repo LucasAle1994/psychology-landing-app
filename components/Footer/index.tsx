@@ -1,5 +1,4 @@
-'use client';
-
+import Image from 'next/image';
 import { PSYCHOLOGIST, SOCIAL_MEDIA } from '@/lib/constants';
 
 export default function Footer() {
@@ -26,9 +25,11 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img
+                    <Image
                       src="/assets/phone.png"
-                      alt="Teléfono"
+                      alt=""
+                      width={16}
+                      height={16}
                       className="w-4 h-4 object-contain"
                     />
                     Teléfono: +{PSYCHOLOGIST.phone}
@@ -39,12 +40,12 @@ export default function Footer() {
                     href={`mailto:${PSYCHOLOGIST.email}`}
                     className="text-white/80 hover:text-white transition-colors flex items-center gap-2"
                   >
-                    <img src="/assets/sobre.png" alt="Email" className="w-4 h-4 object-contain" />
+                    <Image src="/assets/sobre.png" alt="" width={16} height={16} className="w-4 h-4 object-contain" />
                     Email: {PSYCHOLOGIST.email}
                   </a>
                 </li>{' '}
                 <li className="text-white/80 flex items-center gap-2">
-                  <img src="/assets/pin.png" alt="Ubicación" className="w-4 h-4 object-contain" />
+                  <Image src="/assets/pin.png" alt="" width={16} height={16} className="w-4 h-4 object-contain" />
                   {PSYCHOLOGIST.location}
                 </li>
               </ul>
@@ -62,9 +63,11 @@ export default function Footer() {
                   aria-label="Instagram"
                   title="Instagram"
                 >
-                  <img
+                  <Image
                     src="/assets/instagram.png"
-                    alt="Instagram"
+                    alt=""
+                    width={32}
+                    height={32}
                     className="w-8 h-8 object-contain"
                   />
                 </a>
@@ -76,7 +79,7 @@ export default function Footer() {
                   aria-label="TikTok"
                   title="TikTok"
                 >
-                  <img src="/assets/tiktok.png" alt="TikTok" className="w-8 h-8 object-contain" />
+                  <Image src="/assets/tiktok.png" alt="" width={32} height={32} className="w-8 h-8 object-contain" />
                 </a>
                 <a
                   href={SOCIAL_MEDIA.facebook}
@@ -86,9 +89,11 @@ export default function Footer() {
                   aria-label="Facebook"
                   title="Facebook"
                 >
-                  <img
+                  <Image
                     src="/assets/facebook.png"
-                    alt="Facebook"
+                    alt=""
+                    width={32}
+                    height={32}
                     className="w-8 h-8 object-contain"
                   />
                 </a>
