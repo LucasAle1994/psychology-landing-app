@@ -4,7 +4,7 @@ import { PSYCHOLOGIST } from '@/lib/constants';
 
 function HighlightedText({ text }: { text: string }) {
   const phrases =
-    /(Licenciada en Psicología|promover mayor bienestar y equilibrio emocional|sentirte mejor)/gi;
+    /(Licenciada en Psicología|enfoque cognitivo-conductual|Libertador San Martín, Entre Ríos)/gi;
 
   return (
     <>
@@ -23,8 +23,8 @@ function HighlightedText({ text }: { text: string }) {
         }
 
         if (
-          normalized === 'promover mayor bienestar y equilibrio emocional' ||
-          normalized === 'sentirte mejor'
+          normalized === 'enfoque cognitivo-conductual' ||
+          normalized === 'libertador san martín, entre ríos'
         ) {
           return (
             <span
