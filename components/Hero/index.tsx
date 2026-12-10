@@ -1,40 +1,53 @@
-'use client';
-
+import Image from 'next/image';
 import { PSYCHOLOGIST } from '@/lib/constants';
 
 export default function Hero() {
-  const scrollToContact = () => {
-    document.getElementById('contacto')?.scrollIntoView({
-      behavior: 'smooth',
-    });
-  };
-
   return (
     <section
       id="inicio"
       className="relative z-0 isolate overflow-hidden bg-[#fffdfa] min-h-[680px] sm:min-h-[700px] md:min-h-[650px] xl:min-h-[570px]"
     >
-      {/* FONDO VERDE ORIGINAL */}
-      <div
-        className="absolute top-0 left-0 hidden md:block w-full h-[270px] xl:h-[700px] bg-[#829c64]"
-        style={{
-          backgroundImage: "url('/assets/ana-ig-2.png')",
-          backgroundSize: '100% auto',
-          backgroundPosition: 'top center',
-          backgroundRepeat: 'repeat-y',
-        }}
-      />
+      {/* Fondo optimizado - desktop, conserva la repetición vertical original */}
+      <div className="absolute top-0 left-0 hidden md:block h-[270px] w-full overflow-hidden bg-[#829c64] xl:h-[700px]">
+        <Image
+          src="/assets/ana-ig-2.webp"
+          alt=""
+          width={1769}
+          height={472}
+          priority
+          unoptimized
+          className="block h-auto w-full"
+        />
+        <Image
+          src="/assets/ana-ig-2.webp"
+          alt=""
+          width={1769}
+          height={472}
+          unoptimized
+          className="block h-auto w-full"
+        />
+        <Image
+          src="/assets/ana-ig-2.webp"
+          alt=""
+          width={1769}
+          height={472}
+          unoptimized
+          className="block h-auto w-full"
+        />
+      </div>
 
-      {/* FONDO VERDE - MOBILE */}
-      <div
-        className="absolute top-0 left-0 md:hidden w-full h-[270px] bg-[#829c64]"
-        style={{
-          backgroundImage: "url('/assets/ana-ig-2.png')",
-          backgroundSize: 'auto 100%',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-        }}
-      />
+      {/* Fondo optimizado - mobile, mantiene el tamaño y centrado originales */}
+      <div className="absolute top-0 left-0 h-[270px] w-full overflow-hidden bg-[#829c64] md:hidden">
+        <Image
+          src="/assets/ana-ig-2.webp"
+          alt=""
+          width={1769}
+          height={472}
+          priority
+          unoptimized
+          className="absolute top-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2"
+        />
+      </div>
       {/* Oscurecimiento */}
       <div className="absolute top-0 left-0 w-full h-[270px] xl:h-[700px] bg-[#183b2b]/35" />
 
@@ -198,7 +211,7 @@ export default function Hero() {
   mb-4 md:mb-5
 "
             >
-              {PSYCHOLOGIST.name}
+              Psicóloga en Libertador San Martín
             </h1>
 
             <div className="w-32 h-1.5 bg-[#df7c22]/40 rounded-full mb-5 md:mb-6" />
@@ -215,8 +228,8 @@ export default function Hero() {
               {PSYCHOLOGIST.title}
             </p>
 
-            <button
-              onClick={scrollToContact}
+            <a
+              href="#contacto"
               className="
                 inline-flex items-center justify-center gap-2
                 rounded-full bg-[#af4c0f]
@@ -242,7 +255,7 @@ export default function Hero() {
                 <path d="M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h.01" />
               </svg>
               Solicitar turno
-            </button>
+            </a>
           </div>
         </div>
       </div>

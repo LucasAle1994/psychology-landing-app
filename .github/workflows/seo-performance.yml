@@ -1,0 +1,176 @@
+name: SEO and Lighthouse audit
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Build, metadata and Lighthouse (mobile + desktop)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Audit dependency vulnerabilities
+        run: |
+          npm audit --json > npm-audit.json || true
+          node -e "const r=require('./npm-audit.json'); const v=r.metadata?.vulnerabilities || {}; console.log(JSON.stringify(v));"
+
+      - name: Run lint
+        run: npm run lint
+
+      - name: Build production bundle
+        env:
+          NEXT_PUBLIC_SITE_URL: https://analuzquerenciopsicologa.vercel.app
+          NEXT_PUBLIC_WHATSAPP_PHONE: '5493794980495'
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if npm run build 2>&1 | tee /tmp/next-build.log; then
+              exit 0
+            fi
+            if ! grep -q 'next/font' /tmp/next-build.log || [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            echo "Transient next/font Google Fonts fetch/parser failure; retrying build ($attempt/3)."
+            rm -rf .next
+            sleep 5
+          done
+
+      - name: Start production server
+        run: |
+          npm run start > /tmp/next-start.log 2>&1 &
+          echo $! > /tmp/next-start.pid
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:3000/ > /dev/null; then
+              echo "Next.js production server is ready."
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/next-start.log
+          exit 1
+
+      - name: Run Lighthouse mobile
+        run: |
+          npx --yes lighthouse@12.8.2 http://127.0.0.1:3000/ \
+            --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+            --only-categories=performance,accessibility,best-practices,seo \
+            --output=json --output=html \
+            --output-path=./lighthouse-mobile
+
+      - name: Run Lighthouse mobile repeat 2
+        run: |
+          npx --yes lighthouse@12.8.2 http://127.0.0.1:3000/ \
+            --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+            --only-categories=performance,accessibility,best-practices,seo \
+            --output=json --output=html \
+            --output-path=./lighthouse-mobile-2
+
+      - name: Run Lighthouse mobile repeat 3
+        run: |
+          npx --yes lighthouse@12.8.2 http://127.0.0.1:3000/ \
+            --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+            --only-categories=performance,accessibility,best-practices,seo \
+            --output=json --output=html \
+            --output-path=./lighthouse-mobile-3
+
+      - name: Run Lighthouse desktop
+        run: |
+          npx --yes lighthouse@12.8.2 http://127.0.0.1:3000/ \
+            --preset=desktop \
+            --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+            --only-categories=performance,accessibility,best-practices,seo \
+            --output=json --output=html \
+            --output-path=./lighthouse-desktop
+
+      - name: Print Lighthouse score summary
+        if: always()
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const devices = [
+            ['mobile-1', 'lighthouse-mobile.report.json'],
+            ['mobile-2', 'lighthouse-mobile-2.report.json'],
+            ['mobile-3', 'lighthouse-mobile-3.report.json'],
+            ['desktop', 'lighthouse-desktop.report.json'],
+          ];
+          const results = [];
+          for (const [device, file] of devices) {
+            if (!fs.existsSync(file)) {
+              console.log(`${device}: report not generated`);
+              continue;
+            }
+            const report = JSON.parse(fs.readFileSync(file, 'utf8'));
+            const score = key => {
+              const value = report.categories?.[key]?.score;
+              return value == null ? null : Math.round(value * 100);
+            };
+            const audits = report.audits || {};
+            const row = {
+              device,
+              performance: score('performance'),
+              accessibility: score('accessibility'),
+              bestPractices: score('best-practices'),
+              seo: score('seo'),
+              lcpMs: audits['largest-contentful-paint']?.numericValue,
+              cls: audits['cumulative-layout-shift']?.numericValue,
+              tbtMs: audits['total-blocking-time']?.numericValue,
+              fcpMs: audits['first-contentful-paint']?.numericValue
+            };
+            results.push(row);
+            console.log(JSON.stringify(row));
+          }
+          const mobile = results.filter(x => x.device.startsWith('mobile-'));
+          const median = key => {
+            const values = mobile.map(x => x[key]).filter(x => Number.isFinite(x)).sort((a,b) => a-b);
+            return values.length ? values[Math.floor(values.length / 2)] : null;
+          };
+          if (mobile.length) {
+            console.log(JSON.stringify({
+              device: 'mobile-median',
+              samples: mobile.length,
+              performance: median('performance'),
+              lcpMs: median('lcpMs'),
+              tbtMs: median('tbtMs'),
+              cls: median('cls'),
+              fcpMs: median('fcpMs')
+            }));
+          }
+          NODE
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: |
+            lighthouse-mobile.report.html
+            lighthouse-mobile.report.json
+            lighthouse-mobile-2.report.html
+            lighthouse-mobile-2.report.json
+            lighthouse-mobile-3.report.html
+            lighthouse-mobile-3.report.json
+            lighthouse-desktop.report.html
+            lighthouse-desktop.report.json
+            npm-audit.json
+          if-no-files-found: warn

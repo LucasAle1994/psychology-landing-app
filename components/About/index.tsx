@@ -1,12 +1,10 @@
 
-'use client';
-
 import Image from 'next/image';
 import { PSYCHOLOGIST } from '@/lib/constants';
 
 function HighlightedText({ text }: { text: string }) {
   const phrases =
-    /(Licenciada en Psicología|promover mayor bienestar y equilibrio emocional|sentirte mejor)/gi;
+    /(Licenciada en Psicología|enfoque cognitivo-conductual|Libertador San Martín, Entre Ríos)/gi;
 
   return (
     <>
@@ -25,8 +23,8 @@ function HighlightedText({ text }: { text: string }) {
         }
 
         if (
-          normalized === 'promover mayor bienestar y equilibrio emocional' ||
-          normalized === 'sentirte mejor'
+          normalized === 'enfoque cognitivo-conductual' ||
+          normalized === 'libertador san martín, entre ríos'
         ) {
           return (
             <span
@@ -83,9 +81,10 @@ export default function About() {
 
             <Image
               src="/assets/3029e64c-b847-4db6-be1d-dbc3e663bb56.png"
-              alt="Lic. Ana Luz Querencio"
+              alt="Retrato profesional de la Lic. Ana Luz Querencio, psicóloga."
               width={460}
               height={600}
+              sizes="(min-width: 1280px) 390px, (min-width: 1024px) 350px, (min-width: 768px) 310px, (min-width: 640px) 330px, 280px"
               priority
               className="
                 relative z-10

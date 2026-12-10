@@ -1,6 +1,4 @@
 
-'use client';
-
 import Image from 'next/image';
 import { SERVICES } from '@/lib/constants';
 
@@ -11,12 +9,12 @@ export default function Services() {
 
         {/* Encabezado */}
         <div className="mb-12 sm:mb-16 flex flex-col items-center text-center">
-          <span className="block font-display italic text-base sm:text-lg text-[#829c64] mb-3">
+          <span className="block font-display italic text-base sm:text-lg text-[#597344] mb-3">
             Acompañamiento profesional
           </span>
 
           <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[#183b2b] mb-4">
-            Servicios
+            Servicios de atención psicológica
           </h2>
 
           <div className="w-20 h-1.5 rounded-full bg-[#df7c22]/50 mb-5" />
@@ -45,7 +43,7 @@ export default function Services() {
               `}
             >
               {/* Numeración */}
-              <span className="text-sm font-semibold tracking-wider text-[#829c64] mb-3">
+              <span className="text-sm font-semibold tracking-wider text-[#597344] mb-3">
                 0{index + 1} /
               </span>
 
@@ -56,6 +54,7 @@ export default function Services() {
                   alt={service.title}
                   width={400}
                   height={300}
+                  sizes="(min-width: 768px) 33vw, 100vw"
                   className="
                     w-full h-full
                     object-contain

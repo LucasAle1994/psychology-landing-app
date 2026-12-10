@@ -56,7 +56,7 @@ export default function HealthInsurance() {
         </div>
 
         {/* Aclaración */}
-        <p className="mx-auto mt-7 max-w-2xl text-center font-sans text-sm leading-relaxed text-[#777]">
+        <p className="mx-auto mt-7 max-w-2xl text-center font-sans text-sm leading-relaxed text-[#626262]">
           Si tu cobertura no aparece en este listado, podés consultar
           directamente para conocer las posibilidades de atención.
         </p>

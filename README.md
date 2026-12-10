@@ -9,8 +9,8 @@ Landing page profesional para psicóloga clínica en Entre Ríos, Argentina. Con
 - **Diseño Responsive** - Mobile-first, optimizado para todos los dispositivos
 - **SEO Profesional** - Meta tags, schema.org JSON-LD, sitemap
 - **Formularios validados** - Sanitización y validación de datos
-- **Performance optimizado** - Imágenes comprimidas, lazy loading
-- **Accesibilidad** - WCAG 2.1 Level AA
+- **Rendimiento** - Optimización de imágenes con `next/image` y fuentes con `next/font`
+- **Accesibilidad** - HTML semántico, etiquetas y textos alternativos
 
 ## 🛠️ Stack Tecnológico
 
@@ -25,7 +25,7 @@ Landing page profesional para psicóloga clínica en Entre Ríos, Argentina. Con
 - **Hero** - CTA para solicitar turno
 - **Sobre mí** - Presentación profesional
 - **Servicios** - Terapia individual, pareja, psicodiagnóstico
-- **Testimonios** - Casos reales de pacientes
+- **Testimonios** - Opiniones de pacientes
 - **Contacto** - Formulario WhatsApp, teléfono, email
 - **Footer** - Links de redes sociales
 
@@ -72,21 +72,36 @@ Landing page profesional para psicóloga clínica en Entre Ríos, Argentina. Con
 ## 🔍 SEO
 
 ### Implementado
-- ✅ Metadata completa (title, description, keywords)
-- ✅ Open Graph para redes sociales
-- ✅ Twitter Card
-- ✅ Schema.org JSON-LD (LocalBusiness, FAQPage)
-- ✅ robots.txt optimizado
-- ✅ sitemap.xml dinámico
-- ✅ Keywords de Local SEO
-- ✅ Canonical URLs
+- Metadata centralizada con URL base, canonical, robots y Open Graph.
+- Datos estructurados JSON-LD para la profesional y el sitio web.
+- `sitemap.xml` y `robots.txt` generados mediante Metadata Routes de Next.js.
+- Identidad y enlaces sociales consistentes con los perfiles configurados.
+- Sección de testimonios disponible con el contenido proporcionado para el sitio.
 
-### Palabras Clave Incluidas
+
+### Google Search Console
+
+1. Crear una propiedad de prefijo de URL para el dominio HTTPS definitivo del sitio.
+2. Elegir la verificación mediante etiqueta HTML y copiar únicamente el valor de `content` del meta tag `google-site-verification`.
+3. Guardar ese valor en `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` (en el entorno local o en las variables del proveedor de hosting).
+4. Publicar el cambio y completar la verificación desde Search Console.
+5. Enviar `https://TU-DOMINIO/sitemap.xml` desde el informe Sitemaps.
+
+La etiqueta no se activa mientras la variable esté vacía. La verificación final y el envío del sitemap requieren acceso a la cuenta de Search Console.
+
+### SEO local externo
+
+- Mantener nombre, teléfono, sitio web y ubicación consistentes en los perfiles profesionales.
+- En Google Business Profile, utilizar el nombre real y una categoría principal precisa; completar dirección o área de servicio solo según el lugar donde se atiende presencialmente.
+- No publicar una dirección residencial ni crear un perfil si no se cumplen los requisitos de atención presencial de Google.
+- Añadir el enlace del sitio web a directorios profesionales verificados y mantener actualizados los datos de contacto.
+
+### Palabras clave de referencia
+- Psicóloga en Libertador San Martín
 - Psicóloga en Entre Ríos
-- Terapia psicológica Entre Ríos
-- Psicóloga online Argentina
-- Terapia cognitivo conductual Entre Ríos
-- Y más...
+- Terapia psicológica presencial y online
+- Terapia de pareja
+- Psicodiagnóstico
 
 ## ⚡ Performance
 
@@ -95,13 +110,12 @@ Landing page profesional para psicóloga clínica en Entre Ríos, Argentina. Con
 - ✅ Font optimization con next/font
 - ✅ Code splitting automático
 - ✅ CSS minification
-- ✅ Lazy loading de componentes
 - ✅ Optimización de fuentes
 - ✅ Compresión GZIP
 
 ## ♿ Accesibilidad
 
-- ✅ WCAG 2.1 AA compliant
+- La conformidad WCAG debe confirmarse mediante una auditoría completa; no se declara como certificada.
 - ✅ Semantic HTML
 - ✅ Labels en formularios
 - ✅ Alt text en imágenes
