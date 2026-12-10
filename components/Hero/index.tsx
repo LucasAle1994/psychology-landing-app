@@ -198,7 +198,7 @@ export default function Hero() {
   mb-4 md:mb-5
 "
             >
-              {PSYCHOLOGIST.name}
+              Psicóloga en Libertador San Martín
             </h1>
 
             <div className="w-32 h-1.5 bg-[#df7c22]/40 rounded-full mb-5 md:mb-6" />
