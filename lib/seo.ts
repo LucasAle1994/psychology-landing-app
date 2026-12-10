@@ -92,6 +92,11 @@ export const generateStructuredData = () => {
         '@id': personId,
         name: PSYCHOLOGIST.name,
         jobTitle: 'Licenciada en Psicología',
+        identifier: {
+          '@type': 'PropertyValue',
+          propertyID: 'Matrícula profesional - Colegio de Psicólogos de Entre Ríos',
+          value: 'MP 2975',
+        },
         description: `${PSYCHOLOGIST.bio1} ${PSYCHOLOGIST.bio2}`,
         url: SITE_URL,
         image: `${SITE_URL}${SOCIAL_IMAGE}`,
