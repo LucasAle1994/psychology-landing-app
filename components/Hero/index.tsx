@@ -7,16 +7,8 @@ export default function Hero() {
       id="inicio"
       className="relative z-0 isolate overflow-hidden bg-[#fffdfa] min-h-[680px] sm:min-h-[700px] md:min-h-[650px] xl:min-h-[570px]"
     >
-      {/* FONDO VERDE ORIGINAL - DESKTOP */}
-      <div
-        className="absolute top-0 left-0 hidden md:block w-full h-[270px] xl:h-[700px] overflow-hidden bg-[#829c64]"
-        style={{
-          backgroundImage: "url('/assets/ana-ig-2.webp')",
-          backgroundSize: '100% auto',
-          backgroundPosition: 'top center',
-          backgroundRepeat: 'repeat-y',
-        }}
-      >
+      {/* Fondo optimizado - desktop, conserva la repetición vertical original */}
+      <div className="absolute top-0 left-0 hidden md:block h-[270px] w-full overflow-hidden bg-[#829c64] xl:h-[700px]">
         <Image
           src="/assets/ana-ig-2.webp"
           alt=""
@@ -24,28 +16,34 @@ export default function Hero() {
           height={472}
           priority
           unoptimized
-          sizes="100vw"
-          className="absolute top-0 left-0 h-auto w-full"
+          className="block h-auto w-full"
         />
-      </div>
-
-      {/* FONDO VERDE - MOBILE */}
-      <div
-        className="absolute top-0 left-0 md:hidden w-full h-[270px] overflow-hidden bg-[#829c64]"
-        style={{
-          backgroundImage: "url('/assets/ana-ig-2.webp')",
-          backgroundSize: 'auto 100%',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-        }}
-      >
         <Image
           src="/assets/ana-ig-2.webp"
           alt=""
           width={1769}
           height={472}
           unoptimized
-          sizes="100vw"
+          className="block h-auto w-full"
+        />
+        <Image
+          src="/assets/ana-ig-2.webp"
+          alt=""
+          width={1769}
+          height={472}
+          unoptimized
+          className="block h-auto w-full"
+        />
+      </div>
+
+      {/* Fondo optimizado - mobile, mantiene el tamaño y centrado originales */}
+      <div className="absolute top-0 left-0 h-[270px] w-full overflow-hidden bg-[#829c64] md:hidden">
+        <Image
+          src="/assets/ana-ig-2.webp"
+          alt=""
+          width={1769}
+          height={472}
+          unoptimized
           className="absolute top-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2"
         />
       </div>
