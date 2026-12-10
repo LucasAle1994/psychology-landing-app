@@ -78,6 +78,24 @@ Landing page profesional para psicóloga clínica en Entre Ríos, Argentina. Con
 - Identidad y enlaces sociales consistentes con los perfiles configurados.
 - Sección de testimonios disponible con el contenido proporcionado para el sitio.
 
+
+### Google Search Console
+
+1. Crear una propiedad de prefijo de URL para el dominio HTTPS definitivo del sitio.
+2. Elegir la verificación mediante etiqueta HTML y copiar únicamente el valor de `content` del meta tag `google-site-verification`.
+3. Guardar ese valor en `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` (en el entorno local o en las variables del proveedor de hosting).
+4. Publicar el cambio y completar la verificación desde Search Console.
+5. Enviar `https://TU-DOMINIO/sitemap.xml` desde el informe Sitemaps.
+
+La etiqueta no se activa mientras la variable esté vacía. La verificación final y el envío del sitemap requieren acceso a la cuenta de Search Console.
+
+### SEO local externo
+
+- Mantener nombre, teléfono, sitio web y ubicación consistentes en los perfiles profesionales.
+- En Google Business Profile, utilizar el nombre real y una categoría principal precisa; completar dirección o área de servicio solo según el lugar donde se atiende presencialmente.
+- No publicar una dirección residencial ni crear un perfil si no se cumplen los requisitos de atención presencial de Google.
+- Añadir el enlace del sitio web a directorios profesionales verificados y mantener actualizados los datos de contacto.
+
 ### Palabras clave de referencia
 - Psicóloga en Libertador San Martín
 - Psicóloga en Entre Ríos
