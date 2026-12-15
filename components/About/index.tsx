@@ -85,7 +85,6 @@ export default function About() {
               width={460}
               height={600}
               sizes="(min-width: 1280px) 390px, (min-width: 1024px) 350px, (min-width: 768px) 310px, (min-width: 640px) 330px, 280px"
-              priority
               className="
                 relative z-10
                 w-full
