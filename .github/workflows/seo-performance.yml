@@ -19,7 +19,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          # Use the event SHA (PR merge ref) so fork PRs can be checked out safely.
+          ref: ${{ github.sha }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -29,11 +30,6 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-
-      - name: Audit dependency vulnerabilities
-        run: |
-          npm audit --json > npm-audit.json || true
-          node -e "const r=require('./npm-audit.json'); const v=r.metadata?.vulnerabilities || {}; console.log(JSON.stringify(v));"
 
       - name: Run lint
         run: npm run lint
@@ -157,6 +153,25 @@ jobs:
             }));
           }
           NODE
+
+      - name: Audit dependency vulnerabilities (fail on high or critical)
+        run: |
+          audit_status=0
+          npm audit --audit-level=high --json > npm-audit.json || audit_status=$?
+          node <<'NODE'
+          const fs = require('fs');
+          const report = JSON.parse(fs.readFileSync('npm-audit.json', 'utf8'));
+          const v = report.metadata?.vulnerabilities || {};
+          console.log(JSON.stringify(v, null, 2));
+          if ((v.high || 0) > 0 || (v.critical || 0) > 0) {
+            console.error('Production gate failed: high or critical dependency vulnerabilities remain.');
+            process.exitCode = 1;
+          }
+          NODE
+          if [ "$audit_status" -ne 0 ]; then
+            echo "npm audit detected vulnerabilities at or above the high severity threshold."
+            exit "$audit_status"
+          fi
 
       - name: Upload Lighthouse reports
         if: always()
