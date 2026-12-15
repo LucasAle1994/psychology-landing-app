@@ -102,11 +102,13 @@ export const generateStructuredData = () => {
         image: `${SITE_URL}${SOCIAL_IMAGE}`,
         email: PSYCHOLOGIST.email,
         telephone: `+${PSYCHOLOGIST.phone}`,
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'Libertador San Martín',
-          addressRegion: 'Entre Ríos',
-          addressCountry: 'AR',
+        areaServed: {
+          '@type': 'City',
+          name: 'Libertador San Martín',
+          containedInPlace: {
+            '@type': 'AdministrativeArea',
+            name: 'Entre Ríos',
+          },
         },
         mainEntityOfPage: { '@id': webpageId },
         sameAs: [
