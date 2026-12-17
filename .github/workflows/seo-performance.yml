@@ -88,6 +88,7 @@ jobs:
             assert.match(html, /application\/ld\+json/i, 'JSON-LD structured data missing');
             assert.doesNotMatch(html, /id="testimonios"|Opiniones de pacientes/i, 'Testimonials section should not be rendered');
 
+            assert.match(html, /fetchpriority="high"/i, "Hero LCP image must declare high fetch priority");
             const jsonLdMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
             assert.ok(jsonLdMatch, 'JSON-LD script could not be extracted');
             const jsonLd = JSON.parse(jsonLdMatch[1]);
