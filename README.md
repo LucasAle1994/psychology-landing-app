@@ -86,6 +86,17 @@ El workflow `.github/workflows/seo-performance.yml` ejecuta:
 
 Los informes Lighthouse y npm audit se guardan como artefactos de GitHub Actions durante 14 días.
 
+### Última medición automatizada
+
+En la ejecución del 17/12/2026 (tres muestras móviles y una de escritorio):
+
+- Móvil: Performance 90, 93 y 93 (mediana 93); Accesibilidad 100; Buenas prácticas 100; SEO 100.
+- Móvil: LCP mediano 3,21 s; TBT mediano 37,5 ms; CLS 0,0007.
+- Escritorio: Performance 100; Accesibilidad 100; Buenas prácticas 100; SEO 100; LCP 0,66 s.
+- El principal margen de mejora móvil continúa siendo el renderizado del Hero, no el tiempo de descarga de la imagen. Se añadió prioridad explícita de carga a esa imagen y se volverá a medir.
+
+La auditoría de dependencias de esa misma ejecución detectó 7 vulnerabilidades transitivas: 3 moderadas, 3 altas y 1 crítica. npm indicó que existen actualizaciones correctivas disponibles. La corrección del árbol de dependencias y la regeneración del lockfile quedan pendientes de la instalación local, donde se validará el resultado antes de migrar el workflow a `npm ci`.
+
 Mientras se actualiza el lockfile desde el entorno local, el workflow utiliza temporalmente `npm install`. Una vez sincronizados y probados `package.json` y `package-lock.json`, se debe cambiar a `npm ci` para instalaciones reproducibles.
 
 ## Publicación
