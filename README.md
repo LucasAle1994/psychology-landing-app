@@ -90,10 +90,10 @@ Los informes Lighthouse y npm audit se guardan como artefactos de GitHub Actions
 
 En la ejecución del 17/12/2026 (tres muestras móviles y una de escritorio):
 
-- Móvil: Performance 90, 93 y 93 (mediana 93); Accesibilidad 100; Buenas prácticas 100; SEO 100.
-- Móvil: LCP mediano 3,21 s; TBT mediano 37,5 ms; CLS 0,0007.
-- Escritorio: Performance 100; Accesibilidad 100; Buenas prácticas 100; SEO 100; LCP 0,66 s.
-- El principal margen de mejora móvil continúa siendo el renderizado del Hero, no el tiempo de descarga de la imagen. Se añadió prioridad explícita de carga a esa imagen y se volverá a medir.
+- Móvil: Performance 93, 92 y 97 (mediana 93); Accesibilidad 100; Buenas prácticas 100; SEO 100.
+- Móvil: LCP mediano 3,18 s; TBT mediano 33 ms; CLS 0,0007.
+- Escritorio: Performance 100; Accesibilidad 100; Buenas prácticas 100; SEO 100; LCP 0,69 s.
+- Lighthouse confirma que la imagen LCP del Hero ahora se descubre en el HTML inicial, no usa lazy loading y tiene `fetchpriority=high`. El LCP móvil sigue por encima de 2,5 s; el diagnóstico anterior atribuyó la mayor parte del retraso al renderizado del Hero, por lo que no se alteró su composición visual para perseguir una puntuación.
 
 La auditoría de dependencias de esa misma ejecución detectó 7 vulnerabilidades transitivas: 3 moderadas, 3 altas y 1 crítica. npm indicó que existen actualizaciones correctivas disponibles. La corrección del árbol de dependencias y la regeneración del lockfile quedan pendientes de la instalación local, donde se validará el resultado antes de migrar el workflow a `npm ci`.
 
