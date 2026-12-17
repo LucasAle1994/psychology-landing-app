@@ -15,6 +15,7 @@ export default function Hero() {
           width={1769}
           height={472}
           priority
+          fetchPriority="high"
           unoptimized
           className="block h-auto w-full"
         />
@@ -44,6 +45,7 @@ export default function Hero() {
           width={1769}
           height={472}
           priority
+          fetchPriority="high"
           unoptimized
           className="absolute top-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2"
         />
