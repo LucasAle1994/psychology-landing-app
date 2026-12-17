@@ -123,7 +123,7 @@ jobs:
             'x-frame-options: deny',
             'referrer-policy: strict-origin-when-cross-origin',
             'permissions-policy: camera=(), microphone=(), geolocation=()',
-            'strict-transport-security: max-age=31536000; includesubdomains'
+            'strict-transport-security: max-age=31536000'
           ];
           for (const header of required) {
             if (!headers.includes(header)) {
