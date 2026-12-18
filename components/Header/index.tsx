@@ -9,7 +9,6 @@ const NAV_ITEMS = [
   { label: 'Servicios', id: 'servicios' },
   { label: 'Coberturas', id: 'coberturas' },
   { label: 'Motivos de consulta', id: 'motivos' },
-  { label: 'Testimonios', id: 'testimonios' },
 ];
 
 function CalendarIcon() {
@@ -89,12 +88,12 @@ export default function Header() {
                     relative
                     font-sans font-semibold
                     text-[15px] text-[#183b2b]
-                    hover:text-[#829c64]
+                    hover:text-[#597344]
                     transition-colors duration-300
                     whitespace-nowrap
                     after:absolute after:left-0 after:-bottom-1
                     after:h-[2px] after:w-0
-                    after:bg-[#829c64]
+                    after:bg-[#597344]
                     after:transition-all after:duration-300
                     hover:after:w-full
                   "
@@ -170,7 +169,7 @@ export default function Header() {
                       w-full text-left
                       font-sans font-semibold
                       text-[16px] text-[#183b2b]
-                      hover:text-[#829c64]
+                      hover:text-[#597344]
                       transition-colors duration-300
                     "
                   >

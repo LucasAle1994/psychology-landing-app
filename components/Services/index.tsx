@@ -1,6 +1,4 @@
 
-'use client';
-
 import Image from 'next/image';
 import { SERVICES } from '@/lib/constants';
 
@@ -45,7 +43,7 @@ export default function Services() {
               `}
             >
               {/* Numeración */}
-              <span className="text-sm font-semibold tracking-wider text-[#829c64] mb-3">
+              <span className="text-sm font-semibold tracking-wider text-[#597344] mb-3">
                 0{index + 1} /
               </span>
 
@@ -56,6 +54,7 @@ export default function Services() {
                   alt={service.title}
                   width={400}
                   height={300}
+                  sizes="(min-width: 768px) 33vw, 100vw"
                   className="
                     w-full h-full
                     object-contain

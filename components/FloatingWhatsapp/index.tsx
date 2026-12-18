@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { PSYCHOLOGIST } from '@/lib/constants';
 
 export default function FloatingWhatsapp() {
@@ -26,9 +27,11 @@ export default function FloatingWhatsapp() {
       aria-label="Contactar por WhatsApp"
     >
       <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center shadow-lg overflow-hidden">
-        <img
+        <Image
           src="/assets/whatsapp.png"
-          alt="WhatsApp"
+          alt=""
+          width={40}
+          height={40}
           className="w-10 h-10 object-contain"
         />
       </div>

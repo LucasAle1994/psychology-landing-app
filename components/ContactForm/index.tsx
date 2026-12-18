@@ -138,7 +138,7 @@ export default function ContactForm() {
           htmlFor="mensaje"
           className="mb-2 block text-sm font-semibold text-[#183b2b]"
         >
-          Mensaje <span className="font-normal text-gray-500">(opcional)</span>
+          Mensaje <span className="font-normal text-[#626977]">(opcional)</span>
         </label>
 
         <textarea
@@ -152,7 +152,7 @@ export default function ContactForm() {
         />
       </div>
 
-      <p className="text-xs leading-relaxed text-[#6b756c]">
+      <p className="text-xs leading-relaxed text-[#5f665f]">
         Este formulario es únicamente para realizar una consulta inicial.
         Evitá incluir información personal o detalles clínicos sensibles.
       </p>
@@ -184,7 +184,7 @@ export default function ContactForm() {
         </svg>
       </button>
 
-      <p className="text-center text-xs text-[#6b756c]">
+      <p className="text-center text-xs text-[#5f665f]">
         Se abrirá WhatsApp para que puedas revisar y enviar tu mensaje.
       </p>
     </form>

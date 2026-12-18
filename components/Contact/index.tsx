@@ -1,5 +1,3 @@
-'use client';
-
 import ContactForm from '@/components/ContactForm';
 
 export default function Contact() {
@@ -31,7 +29,7 @@ export default function Contact() {
         </div>
 
         {/* Cierre */}
-        <p className="mt-7 text-center font-display text-base italic text-[#829c64] sm:text-lg">
+        <p className="mt-7 text-center font-display text-base italic text-[#597344] sm:text-lg">
           Cada proceso comienza con un primer paso.
         </p>
       </div>
