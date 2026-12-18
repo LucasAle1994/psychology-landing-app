@@ -9,12 +9,12 @@ export default function Services() {
 
         {/* Encabezado */}
         <div className="mb-12 sm:mb-16 flex flex-col items-center text-center">
-          <span className="block font-display italic text-base sm:text-lg text-[#597344] mb-3">
+          <span className="block font-display italic text-base sm:text-lg text-[#829c64] mb-3">
             Acompañamiento profesional
           </span>
 
           <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[#183b2b] mb-4">
-            Servicios de atención psicológica
+            Servicios
           </h2>
 
           <div className="w-20 h-1.5 rounded-full bg-[#df7c22]/50 mb-5" />
