@@ -6,12 +6,12 @@ export default function Contact() {
       <div className="mx-auto w-11/12 max-w-6xl">
         {/* Encabezado */}
         <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-14">
-          <span className="mb-3 block font-display text-base italic text-[#597344] sm:text-lg">
+          <span className="mb-3 block font-display text-base italic text-[#829c64] sm:text-lg">
             Un primer paso puede cambiar mucho
           </span>
 
           <h2 className="mb-5 font-display text-3xl font-semibold text-[#183b2b] sm:text-4xl xl:text-5xl">
-            Contacto y turnos
+            Hablemos
           </h2>
 
           <div className="mx-auto mb-5 h-1.5 w-20 rounded-full bg-[#af4c0f]/70" />
