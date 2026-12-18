@@ -1,7 +1,7 @@
 // Información de la psicóloga
 export const PSYCHOLOGIST = {
   name: 'Lic. Ana Luz Querencio',
-  title: 'Atención psicológica presencial y online',
+  title: 'Psicóloga Clínica | Terapia presencial y online',
   specialties: [
     'Terapia Cognitivo Conductual',
     'Terapia Individual',
